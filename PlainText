@@ -1,0 +1,9 @@
+qr-attendance-system/
+├── package.json
+├── server.js
+├── data/
+│   └── students.js
+└── public/
+    ├── index.html
+    ├── styles.css
+    └── app.js
