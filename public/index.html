@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Қатысу Жүйесі</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">QR</div>
+      <div>
+        <h1>Сабаққа Қатысу Жүйесі</h1>
+        <p class="subtitle">Кесте: 08:00 – 13:15 • 3 топ (75 студент)</p>
+      </div>
+    </div>
+
+    <div class="live-status-box">
+      <span id="liveClock" class="clock">--:--</span>
+      <span id="liveStatusPill" class="pill pill-neutral">Жүктелуде...</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="studentTab">Студент беті</button>
+    <button class="tab-btn" data-tab="qrTab">QR-код (Экран)</button>
+    <button class="tab-btn" data-tab="journalTab">Қатысу журналы</button>
+  </nav>
+
+  <main class="container">
+    <!-- 1. СТУДЕНТ БЕТІ -->
+    <section id="studentTab" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Атыңызбен кіріңіз</h2>
+          <p class="muted">Топты таңдаңыз немесе аты-жөніңізді жазып, өзіңізді таңдаңыз.</p>
+
+          <div class="form-row">
+            <select id="groupFilterSelect" class="input">
+              <option value="ALL">Барлық топ (3 топ)</option>
+              <option value="IT-24-01">IT-24-01 (25 студент)</option>
+              <option value="IT-24-02">IT-24-02 (25 студент)</option>
+              <option value="IT-24-03">IT-24-03 (25 студент)</option>
+            </select>
+
+            <input
+              type="text"
+              id="studentSearchInput"
+              class="input"
+              placeholder="Аты-жөні немесе ID бойынша іздеу..."
+            />
+          </div>
+
+          <label for="studentSelect" class="label">Студентті таңдау</label>
+          <select id="studentSelect" class="input select-lg" size="6"></select>
+
+          <div id="selectedStudentCard" class="profile-box hidden">
+            <div>
+              <div class="profile-label">Таңдалған студент</div>
+              <div id="profileName" class="profile-name">—</div>
+            </div>
+            <div class="profile-meta">
+              <span id="profileId" class="badge-id">ID: —</span>
+              <span id="profileGroup" class="badge-group">Топ: —</span>
+            </div>
+          </div>
+
+          <button id="markAttendanceBtn" class="btn btn-primary btn-full" disabled>
+            Қатысуды белгілеу
+          </button>
+
+          <div id="studentFeedback" class="feedback hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Сабақ уақытысының ережесі</h2>
+          <ul class="rules-list">
+            <li><strong>Жалпы уақыт:</strong> <code>08:00</code> – <code>13:15</code>.</li>
+            <li><strong>Пар ұзақтығы:</strong> 90 минут (әр 45 минут сайын 5 минуттық үзіліс).</li>
+            <li><strong>Үзілістер:</strong> 1-пардан кейін <strong>10 мин</strong>, 2-пардан кейін <strong>20 мин</strong>.</li>
+            <li><strong>«Келгені»:</strong> Пар басталғаннан алғашқы 10 минут ішінде.</li>
+            <li><strong>«Кешіккені»:</strong> Пар басталғаннан 10 минуттан кейін.</li>
+            <li><strong>13:15-тен кейін:</strong> <em>«Сабақ уақытысы бітті»</em> деп көрсетіледі.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ҰЗАҚ ТҰРАТЫН QR-КОД ЭКРАНЫ -->
+    <section id="qrTab" class="tab-panel">
+      <div class="card qr-center-card">
+        <h2>Сабаққа белгілену QR-коды</h2>
+        <p class="muted">QR-код экранда ұзақ уақыт өшпей тұрады. Студенттер камерамен сканерлей алады.</p>
+
+        <div class="qr-frame">
+          <img id="qrImage" src="" alt="QR Code" />
+        </div>
+
+        <div id="qrLinkText" class="qr-url"></div>
+
+        <div class="qr-actions">
+          <button id="refreshQrBtn" class="btn btn-secondary">QR-кодты жаңарту</button>
+          <a id="openScanLinkBtn" href="#" class="btn btn-primary">Студент бетін ашу</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ҚАТЫСУ ЖУРНАЛЫ -->
+    <section id="journalTab" class="tab-panel">
+      <div class="card">
+        <div class="journal-header">
+          <div>
+            <h2>Бүгінгі қатысу журналы</h2>
+            <p class="muted">Келген және кешіккен студенттер тізімі</p>
+          </div>
+          <div class="journal-controls">
+            <select id="journalGroupFilter" class="input">
+              <option value="ALL">Барлық топ</option>
+              <option value="IT-24-01">IT-24-01</option>
+              <option value="IT-24-02">IT-24-02</option>
+              <option value="IT-24-03">IT-24-03</option>
+            </select>
+            <button id="refreshJournalBtn" class="btn btn-secondary">Жаңарту</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotal">75</div>
+            <div class="stat-label">Жалпы студент</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value text-success" id="statPresent">0</div>
+            <div class="stat-label">Келгені</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value text-warning" id="statLate">0</div>
+            <div class="stat-label">Кешіккені</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statMarked">0</div>
+            <div class="stat-label">Барлық белгі</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Аты-жөні</th>
+                <th>Топ</th>
+                <th>Пар</th>
+                <th>Уақыты</th>
+                <th>Күйі</th>
+              </tr>
+            </thead>
+            <tbody id="journalTableBody">
+              <tr>
+                <td colspan="6" class="empty-cell">Әзірге белгілер жоқ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
